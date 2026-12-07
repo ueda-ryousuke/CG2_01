@@ -7,7 +7,7 @@ on:
       - master
 
 env:
-  SOLUTION_FILE_PATH: project/CG2_01.sln
+  SOLUTION_FILE_PATH: project/CG2_01.slnx
   CONFIGURATION: Release
 
 jobs:
