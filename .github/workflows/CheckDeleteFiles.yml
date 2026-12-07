@@ -1,0 +1,55 @@
+name: CheckDeleteFiles
+
+on:
+
+workflow_siapatch:
+
+push:
+branches:
+-master
+
+env:
+
+UNWANTED_NAME_PATTERNS:"*pdf *.lik *user *ncb   dxcompiler.dll dxil.dll"
+
+UNWANTED_DIR_PATTERNS: "generated x64 win32 arm64 .vs bin ipch logs Dump"
+
+jobs
+check-files:
+name:
+runs-on: ubuntu-latest
+
+steps:
+-name:
+uses: action/checkout@v6
+
+-name:
+run: |
+
+DIR_CONDITIONS=() 
+
+for pattern in $UNWANTED_DIR_PATTERNS; do DIR_CONDITTIONS+=(-o -iname"pattern)
+
+done
+
+unset DIR_CONDITIONS[0]
+
+NAME_CONDITTIONS=()
+for pattern in $UNWANTED_DIR_PATTERNS; do NAME_CONDITTIONS+=(-o -iname"pattern)
+
+done
+
+unset NAME_CONDITIONS[0]
+
+UNWANTED_LIST=$(find . -path"./.git" -prune -o \)
+\(\("${DIR_CONDITIONS{@}}"\)-a -type d -print -prune \）-o/
+\(\("${NAME_CONDITIONS{@}}"\)-a -type f -print \)\
+)
+
+if[-n "$UNWANTED_LIST"];then
+echo "::error::不要なファイルまたはディレクトリが見つかりました！"
+echo "$UNWANTED_LIST"
+exit 1
+fi
+
+echo"リポジトリはクローンです。"
