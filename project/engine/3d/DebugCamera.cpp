@@ -5,6 +5,7 @@
 /// <summary>
 /// 初期化
 /// </summary>
+
 void DebugCamera::Initialize()
 {
     // 各種メンバ変数の初期化（回転行列も単位行列で初期化）
