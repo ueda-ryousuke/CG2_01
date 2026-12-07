@@ -14,6 +14,7 @@
 #include <dxgidebug.h>
 #include <dxcapi.h>
 
+
 // Utility
 #include <filesystem>		// ファイルやディレクトリに関する操作を行うライブラリ
 #include <fstream>			// ファイルに書いたり読んだりするライブラリ
