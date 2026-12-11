@@ -458,7 +458,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		int currentModelType = 1;
 
 		Sprite* sprite = new Sprite();
-		sprite->Initialize();
+		sprite->Initialize(spriteCommon);
 
 		while (true) // ゲームループ
 		{
@@ -549,6 +549,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			transformationMatrixDataSprite->wvp = Matrix4x4::Multiply(worldMatrixSprite, projectionMatrixSprite);
 			transformationMatrixDataSprite->world = worldMatrixSprite;
 
+			sprite->Update();
+
 			// 描画前処理
 			dirXCom->PreDraw();
 
@@ -580,12 +582,14 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			// 2. 2Dスプライト描画
 			if (drawSprite)
 			{
-				dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResourceSprite->GetGPUVirtualAddress());
-				dirXCom->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);
-				dirXCom->GetCommandList()->IASetIndexBuffer(&indexBufferViewSprite);
-				dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResourceSprite->GetGPUVirtualAddress());
-				dirXCom->GetCommandList()->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU1);
-				dirXCom->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
+				// Spriteクラスへ移植済み
+				//dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(0, materialResourceSprite->GetGPUVirtualAddress());
+				//dirXCom->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferViewSprite);
+				//dirXCom->GetCommandList()->IASetIndexBuffer(&indexBufferViewSprite);
+				//dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResourceSprite->GetGPUVirtualAddress());
+				//dirXCom->GetCommandList()->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU1);
+				//dirXCom->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
+				sprite->Draw();
 			}
 
 #ifdef USE_IMGUI
