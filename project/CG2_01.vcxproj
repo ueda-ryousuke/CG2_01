@@ -52,6 +52,9 @@
     <ClCompile Include="main.cpp">
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">MaxSpeed</Optimization>
       <WholeProgramOptimization Condition="'$(Configuration)|$(Platform)'=='Development|x64'">true</WholeProgramOptimization>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Development|x64'">$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\io;$(ProjectDir)engine\3d;$(ProjectDir)engine\math;$(ProjectDir)engine\2d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\io;$(ProjectDir)engine\3d;$(ProjectDir)engine\math;$(ProjectDir)engine\2d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(ProjectDir);$(ProjectDir)engine\base;$(ProjectDir)engine\io;$(ProjectDir)engine\3d;$(ProjectDir)engine\math;$(ProjectDir)engine\2d;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ClCompile Include="engine\math\Matrix4x4.cpp" />
     <ClCompile Include="engine\math\Vector3.cpp" />

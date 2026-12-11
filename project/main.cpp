@@ -322,7 +322,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		SpriteCommon* spriteCommon = nullptr;
 		// スプライト共通部の初期化
 		spriteCommon = new SpriteCommon;
-		spriteCommon->Initialize();
+		spriteCommon->Initialize(dirXCom);
 
 		//XAudio2
 		Microsoft::WRL::ComPtr<IXAudio2> xAudio2; IXAudio2MasteringVoice* masterVoice = nullptr;
@@ -573,6 +573,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 				dirXCom->GetCommandList()->IASetVertexBuffers(0, 1, &vertexBufferViewSphere);
 				dirXCom->GetCommandList()->DrawInstanced(static_cast<UINT>(sphereModelData.vertices.size()), 1, 0, 0);
 			}
+
+			// Spriteの描画準備。Spriteの描画に共通のグラフィックスコマンドを積む
+			spriteCommon->DrawCommonSetting();
 
 			// 2. 2Dスプライト描画
 			if (drawSprite)
