@@ -16,6 +16,8 @@
 #include "WindowsAPI.h" 
 #include"DirXCom.h"
 #include "D3DResourceLeakChecker.h"
+#include "SpriteCommon.h"
+#include "Sprite.h"
 #define DIRECTINPUT_VERSION 0x0800
 #include <dinput.h>
 #pragma comment(lib, "dinput8.lib")
@@ -317,6 +319,11 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		Input* input = new Input();
 		input->Initialize(windowsAPI);
 
+		SpriteCommon* spriteCommon = nullptr;
+		// スプライト共通部の初期化
+		spriteCommon = new SpriteCommon;
+		spriteCommon->Initialize();
+
 		//XAudio2
 		Microsoft::WRL::ComPtr<IXAudio2> xAudio2; IXAudio2MasteringVoice* masterVoice = nullptr;
 		XAudio2Create(&xAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR); xAudio2->CreateMasteringVoice(&masterVoice);
@@ -449,6 +456,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 
 		// 表示モデル切り替え (0: Plane, 1: Sphere)
 		int currentModelType = 1;
+
+		Sprite* sprite = new Sprite();
+		sprite->Initialize();
 
 		while (true) // ゲームループ
 		{
@@ -587,6 +597,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		ImGui_ImplDX12_Shutdown(); ImGui_ImplWin32_Shutdown(); ImGui::DestroyContext();
 #endif
 
+		delete sprite;
+		delete spriteCommon;
 		delete input;
 
 		xAudio2.Reset(); SoundUnload(&soundData1);
