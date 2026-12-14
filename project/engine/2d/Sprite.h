@@ -37,7 +37,25 @@ public: // メンバ関数
 	const Vector2& GetSize() const { return size; }
 	void SetSize(const Vector2& size) { this->size = size; }
 
+	// getter
+	const Vector2& GetAnchorPoint() const { return anchorPoint; }
+	// setter
+	void SetAnchorPoint(const Vector2& anchorPoint) { this->anchorPoint = anchorPoint; }
+
+	bool GetIsFlipX() const { return isFlipX_; }
+	void SetIsFlipX(bool isFlipX) { this->isFlipX_ = isFlipX; }
+	bool GetIsFlipY() const { return isFlipY_; }
+	void SetIsFlipY(bool isFlipY) { this->isFlipY_ = isFlipY; }
+
+	const Vector2& GetTextureLeftTop() const { return textureLeftTop; }
+	void SetTextureLeftTop(const Vector2& textureLeftTop) { this->textureLeftTop = textureLeftTop; }
+	const Vector2& GetTextureSize() const { return textureSize; }
+	void SetTextureSize(const Vector2& textureSize) { this->textureSize = textureSize; }
+
 private:
+	// テクスチャサイズをイメージに合わせる
+	void AdjustTextureSize();
+
 	// 頂点データ
 	struct VertexData
 	{
@@ -70,6 +88,18 @@ private:
 
 	// テクスチャ番号
 	uint32_t textureIndex = 0;
+
+	Vector2 anchorPoint = { 0.0f, 0.0f };
+
+	// 左右フリップ
+	bool isFlipX_ = false;
+	// 上下フリップ
+	bool isFlipY_ = false;
+
+	// テクスチャ左上座標
+	Vector2 textureLeftTop = { 0.0f, 0.0f };
+	// テクスチャ切り出しサイズ
+	Vector2 textureSize = { 100.0f, 100.0f };
 
 	// バッファリソース
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;

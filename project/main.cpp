@@ -475,7 +475,8 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			sprite->Initialize(spriteCommon, textureFilePath);
 			// SetPositionでそれぞれ異なる座標を指定する
 			sprite->SetPosition(Vector2{ 200.0f * i, 0.0f });
-			sprite->SetSize(Vector2{ 100.0f, 100.0f });
+			// 05_06: サイズはテクスチャから自動で決まるので、確認のためコメントアウト
+			//sprite->SetSize(Vector2{ 100.0f, 100.0f });
 			sprites.push_back(sprite);
 		}
 
