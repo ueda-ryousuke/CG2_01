@@ -18,6 +18,7 @@
 #include "D3DResourceLeakChecker.h"
 #include "SpriteCommon.h"
 #include "Sprite.h"
+#include "TextureManager.h"
 #define DIRECTINPUT_VERSION 0x0800
 #include <dinput.h>
 #pragma comment(lib, "dinput8.lib")
@@ -273,6 +274,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 	DirXCom* dirXCom = nullptr;
 	dirXCom = new DirXCom();
 	dirXCom->Intialize(windowsAPI);
+
+	// テクスチャマネージャの初期化
+	TextureManager::GetInstance()->Initialize(dirXCom);
 	{
 		/* DirectX初期化（DirXComに移植済み）：デバイス〜フェンス
 		Microsoft::WRL::ComPtr<IDXGIFactory7> dxgiFactory = nullptr; CreateDXGIFactory(IID_PPV_ARGS(&dxgiFactory));
@@ -458,11 +462,17 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		// 表示モデル切り替え (0: Plane, 1: Sphere)
 		int currentModelType = 1;
 
+		// テクスチャの読み込み
+		TextureManager::GetInstance()->LoadTexture("Resources/uvChecker.png");
+		TextureManager::GetInstance()->LoadTexture("Resources/monsterBall.png");
+
 		std::vector<Sprite*> sprites;
-		for (uint32_t i = 0; i < 5; ++i)
+		for (uint32_t i = 0; i < 6; ++i)
 		{
 			Sprite* sprite = new Sprite();
-			sprite->Initialize(spriteCommon);
+			// 1枚ごとに交互にテクスチャを指定する
+			std::string textureFilePath = (i % 2 == 0) ? "Resources/uvChecker.png" : "Resources/monsterBall.png";
+			sprite->Initialize(spriteCommon, textureFilePath);
 			// SetPositionでそれぞれ異なる座標を指定する
 			sprite->SetPosition(Vector2{ 200.0f * i, 0.0f });
 			sprite->SetSize(Vector2{ 100.0f, 100.0f });
@@ -660,6 +670,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		transformationMatrixResourceSprite->Unmap(0, nullptr); wvpResource->Unmap(0, nullptr); materialResource->Unmap(0, nullptr);
 		// CloseHandle(fenceEvent); // フェンスイベントはDirXComのメンバ変数のためmain側では閉じない
 	}
+
+	// テクスチャマネージャの終了
+	TextureManager::GetInstance()->Finalize();
 
 	// WindowsAPIの終了処理
 	windowsAPI->Finalize();

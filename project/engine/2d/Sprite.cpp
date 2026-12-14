@@ -1,7 +1,8 @@
 #include "Sprite.h"
 #include "SpriteCommon.h"
+#include "TextureManager.h"
 
-void Sprite::Initialize(SpriteCommon* spriteCommon)
+void Sprite::Initialize(SpriteCommon* spriteCommon, std::string textureFilePath)
 {
 	// 引数で受け取ってメンバ変数に記録する
 	this->spriteCommon = spriteCommon;
@@ -43,6 +44,9 @@ void Sprite::Initialize(SpriteCommon* spriteCommon)
 	// 単位行列を書きこんでおく
 	transformationMatrixData->WVP = Matrix4x4::MakeIdentity4x4();
 	transformationMatrixData->World = Matrix4x4::MakeIdentity4x4();
+
+	// ファイルパスからテクスチャ番号を検索して記録しておく
+	textureIndex = TextureManager::GetInstance()->GetTextureIndexByFilePath(textureFilePath);
 }
 
 void Sprite::Update()
@@ -97,7 +101,7 @@ void Sprite::Draw()
 	commandList->SetGraphicsRootConstantBufferView(1, transformationMatrixResource->GetGPUVirtualAddress());
 
 	// SRVのDescriptorTableの先頭を設定
-	commandList->SetGraphicsRootDescriptorTable(2, spriteCommon->GetDxCommon()->GetSRVGPUDescriptorHandle(1));
+	commandList->SetGraphicsRootDescriptorTable(2, TextureManager::GetInstance()->GetSrvHandleGPU(textureIndex));
 	// 描画！（DrawCall/ドローコール）
 	commandList->DrawIndexedInstanced(6, 1, 0, 0, 0);
 }

@@ -2,6 +2,7 @@
 #include <d3d12.h>
 #include <wrl.h>
 #include <cstdint>
+#include <string>
 #include "Vector3.h"
 #include "Matrix4x4.h"
 #include "Vector2.h"
@@ -14,7 +15,7 @@ class Sprite
 {
 public: // メンバ関数
 	// 初期化
-	void Initialize(SpriteCommon* spriteCommon);
+	void Initialize(SpriteCommon* spriteCommon, std::string textureFilePath);
 
 	// 更新
 	void Update();
@@ -66,6 +67,9 @@ private:
 	Vector2 position = { 0.0f, 0.0f };
 	float rotation = 0.0f;
 	Vector2 size = { 640.0f, 360.0f };
+
+	// テクスチャ番号
+	uint32_t textureIndex = 0;
 
 	// バッファリソース
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;
