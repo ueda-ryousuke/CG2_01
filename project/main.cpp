@@ -473,6 +473,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			// 1枚ごとに交互にテクスチャを指定する
 			std::string textureFilePath = (i % 2 == 0) ? "Resources/uvChecker.png" : "Resources/monsterBall.png";
 			sprite->Initialize(spriteCommon, textureFilePath);
+			// 05_07: テクスチャ範囲指定の確認（100x100の範囲を切り取る）
+			sprite->SetTextureLeftTop(Vector2{ 0.0f, 0.0f });
+			sprite->SetTextureSize(Vector2{ 100.0f, 100.0f });
+			sprite->SetSize(Vector2{ 100.0f, 100.0f });
 			// SetPositionでそれぞれ異なる座標を指定する
 			sprite->SetPosition(Vector2{ 200.0f * i, 0.0f });
 			// 05_06: サイズはテクスチャから自動で決まるので、確認のためコメントアウト
