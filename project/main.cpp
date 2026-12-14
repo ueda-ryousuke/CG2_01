@@ -89,8 +89,9 @@ std::wstring ConvertString(const std::string& str)
 }
 
 // 補助用構造体
-struct Vector2 { float x, y; };
-struct Vector4 { float x, y, z, w; };
+// Vector2, Vector4 はヘッダへ移動
+#include "Vector2.h"
+#include "Vector4.h"
 struct Vertex { Vector4 position; Vector2 texcoord; Vector3 normal; };
 
 struct MaterialData { std::string textureFilePath; };
@@ -457,8 +458,16 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		// 表示モデル切り替え (0: Plane, 1: Sphere)
 		int currentModelType = 1;
 
-		Sprite* sprite = new Sprite();
-		sprite->Initialize(spriteCommon);
+		std::vector<Sprite*> sprites;
+		for (uint32_t i = 0; i < 5; ++i)
+		{
+			Sprite* sprite = new Sprite();
+			sprite->Initialize(spriteCommon);
+			// SetPositionでそれぞれ異なる座標を指定する
+			sprite->SetPosition(Vector2{ 200.0f * i, 0.0f });
+			sprite->SetSize(Vector2{ 100.0f, 100.0f });
+			sprites.push_back(sprite);
+		}
 
 		while (true) // ゲームループ
 		{
@@ -549,7 +558,38 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			transformationMatrixDataSprite->wvp = Matrix4x4::Multiply(worldMatrixSprite, projectionMatrixSprite);
 			transformationMatrixDataSprite->world = worldMatrixSprite;
 
-			sprite->Update();
+			for (Sprite* sprite : sprites)
+			{
+				// 確認したいテストのコメントを外す
+				//// 現在の座標を変数で受ける
+				//Vector2 position = sprite->GetPosition();
+				//// 座標を変更する
+				//position.x += 0.1f;
+				//position.y += 0.1f;
+				//// 変更を反映する
+				//sprite->SetPosition(position);
+
+				////角度を変化させるテスト
+				//float rotation = sprite->GetRotation();
+				//rotation += 0.01f;
+				//sprite->SetRotation(rotation);
+
+				//// 色を変化させるテスト
+				//Vector4 color = sprite->GetColor();
+				//color.x += 0.01f;
+				//if (color.x > 1.0f) {
+				//	color.x -= 1.0f;
+				//}
+				//sprite->SetColor(color);
+
+				//// サイズを変化させるテスト
+				//Vector2 size = sprite->GetSize();
+				//size.x += 0.1f;
+				//size.y += 0.1f;
+				//sprite->SetSize(size);
+
+				sprite->Update();
+			}
 
 			// 描画前処理
 			dirXCom->PreDraw();
@@ -589,7 +629,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 				//dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResourceSprite->GetGPUVirtualAddress());
 				//dirXCom->GetCommandList()->SetGraphicsRootDescriptorTable(2, textureSrvHandleGPU1);
 				//dirXCom->GetCommandList()->DrawIndexedInstanced(6, 1, 0, 0, 0);
-				sprite->Draw();
+				for (Sprite* sprite : sprites)
+				{
+					sprite->Draw();
+				}
 			}
 
 #ifdef USE_IMGUI
@@ -604,7 +647,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		ImGui_ImplDX12_Shutdown(); ImGui_ImplWin32_Shutdown(); ImGui::DestroyContext();
 #endif
 
-		delete sprite;
+		for (Sprite* sprite : sprites)
+		{
+			delete sprite;
+		}
 		delete spriteCommon;
 		delete input;
 

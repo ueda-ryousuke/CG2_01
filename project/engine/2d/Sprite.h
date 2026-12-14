@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "Vector3.h"
 #include "Matrix4x4.h"
+#include "Vector2.h"
+#include "Vector4.h"
 
 class SpriteCommon;
 
@@ -20,11 +22,21 @@ public: // メンバ関数
 	// 描画
 	void Draw();
 
-private:
-	// Vector2, Vector4 は main.cpp にしか定義がないため、ここで定義する
-	struct Vector2 { float x, y; };
-	struct Vector4 { float x, y, z, w; };
+	// getter
+	const Vector2& GetPosition() const { return position; }
+	// setter
+	void SetPosition(const Vector2& position) { this->position = position; }
 
+	float GetRotation() const { return rotation; }
+	void SetRotation(float rotation) { this->rotation = rotation; }
+
+	const Vector4& GetColor() const { return materialData->color; }
+	void SetColor(const Vector4& color) { materialData->color = color; }
+
+	const Vector2& GetSize() const { return size; }
+	void SetSize(const Vector2& size) { this->size = size; }
+
+private:
 	// 頂点データ
 	struct VertexData
 	{
@@ -50,6 +62,10 @@ private:
 	};
 
 	SpriteCommon* spriteCommon = nullptr;
+
+	Vector2 position = { 0.0f, 0.0f };
+	float rotation = 0.0f;
+	Vector2 size = { 640.0f, 360.0f };
 
 	// バッファリソース
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;

@@ -48,19 +48,30 @@ void Sprite::Initialize(SpriteCommon* spriteCommon)
 void Sprite::Update()
 {
 	// 頂点リソースにデータを書き込む（4点分）
-	Vector3 normal = { 0.0f, 0.0f, -1.0f };
-	vertexData[0] = { {0.0f, 360.0f, 0.0f, 1.0f}, {0.0f, 1.0f}, normal };
-	vertexData[1] = { {0.0f, 0.0f, 0.0f, 1.0f},   {0.0f, 0.0f}, normal };
-	vertexData[2] = { {640.0f, 360.0f, 0.0f, 1.0f}, {1.0f, 1.0f}, normal };
-	vertexData[3] = { {640.0f, 0.0f, 0.0f, 1.0f},   {1.0f, 0.0f}, normal };
+	// 左下
+	vertexData[0].position = { 0.0f, 1.0f, 0.0f, 1.0f };
+	vertexData[0].texcoord = { 0.0f, 1.0f };
+	vertexData[0].normal = { 0.0f, 0.0f, -1.0f };
+	// 左上
+	vertexData[1].position = { 0.0f, 0.0f, 0.0f, 1.0f };
+	vertexData[1].texcoord = { 0.0f, 0.0f };
+	vertexData[1].normal = { 0.0f, 0.0f, -1.0f };
+	// 右下
+	vertexData[2].position = { 1.0f, 1.0f, 0.0f, 1.0f };
+	vertexData[2].texcoord = { 1.0f, 1.0f };
+	vertexData[2].normal = { 0.0f, 0.0f, -1.0f };
+	// 右上
+	vertexData[3].position = { 1.0f, 0.0f, 0.0f, 1.0f };
+	vertexData[3].texcoord = { 1.0f, 0.0f };
+	vertexData[3].normal = { 0.0f, 0.0f, -1.0f };
 	// インデックスリソースにデータを書き込む（6個分）
 	indexData[0] = 0; indexData[1] = 1; indexData[2] = 2;
 	indexData[3] = 1; indexData[4] = 3; indexData[5] = 2;
 
 	// Transform情報を作る
-	Vector3 scale = { 1.0f, 1.0f, 1.0f };
-	Vector3 rotate = { 0.0f, 0.0f, 0.0f };
-	Vector3 translate = { 0.0f, 0.0f, 0.0f };
+	Vector3 scale = { size.x, size.y, 1.0f };
+	Vector3 rotate = { 0.0f, 0.0f, rotation };
+	Vector3 translate = { position.x, position.y, 0.0f };
 	// TransformからWorldMatrixを作る
 	Matrix4x4 worldMatrix = Matrix4x4::MakeAffineMatrix(scale, rotate, translate);
 	// ViewMatrixを作って単位行列を代入
