@@ -19,6 +19,8 @@
 #include "SpriteCommon.h"
 #include "Sprite.h"
 #include "TextureManager.h"
+#include "Object3dCommon.h"
+#include "Object3d.h"
 #define DIRECTINPUT_VERSION 0x0800
 #include <dinput.h>
 #pragma comment(lib, "dinput8.lib")
@@ -329,6 +331,11 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		spriteCommon = new SpriteCommon;
 		spriteCommon->Initialize(dirXCom);
 
+		Object3dCommon* object3dCommon = nullptr;
+		// 3Dオブジェクト共通部の初期化
+		object3dCommon = new Object3dCommon;
+		object3dCommon->Initialize();
+
 		//XAudio2
 		Microsoft::WRL::ComPtr<IXAudio2> xAudio2; IXAudio2MasteringVoice* masterVoice = nullptr;
 		XAudio2Create(&xAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR); xAudio2->CreateMasteringVoice(&masterVoice);
@@ -465,6 +472,10 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		// テクスチャの読み込み
 		TextureManager::GetInstance()->LoadTexture("Resources/uvChecker.png");
 		TextureManager::GetInstance()->LoadTexture("Resources/monsterBall.png");
+
+		// 3Dオブジェクトの初期化
+		Object3d* object3d = new Object3d();
+		object3d->Initialize();
 
 		std::vector<Sprite*> sprites;
 		for (uint32_t i = 0; i < 6; ++i)
@@ -662,10 +673,12 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		ImGui_ImplDX12_Shutdown(); ImGui_ImplWin32_Shutdown(); ImGui::DestroyContext();
 #endif
 
+		delete object3d;
 		for (Sprite* sprite : sprites)
 		{
 			delete sprite;
 		}
+		delete object3dCommon;
 		delete spriteCommon;
 		delete input;
 
@@ -678,7 +691,6 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 
 	// テクスチャマネージャの終了
 	TextureManager::GetInstance()->Finalize();
-
 
 	// WindowsAPIの終了処理
 	windowsAPI->Finalize();
