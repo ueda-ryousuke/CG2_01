@@ -679,6 +679,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 	// テクスチャマネージャの終了
 	TextureManager::GetInstance()->Finalize();
 
+
 	// WindowsAPIの終了処理
 	windowsAPI->Finalize();
 
