@@ -334,7 +334,7 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 		Object3dCommon* object3dCommon = nullptr;
 		// 3Dオブジェクト共通部の初期化
 		object3dCommon = new Object3dCommon;
-		object3dCommon->Initialize();
+		object3dCommon->Initialize(dirXCom);
 
 		//XAudio2
 		Microsoft::WRL::ComPtr<IXAudio2> xAudio2; IXAudio2MasteringVoice* masterVoice = nullptr;
@@ -620,9 +620,14 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE, _In_ LPSTR, _In
 			// 描画前処理
 			dirXCom->PreDraw();
 
-			dirXCom->GetCommandList()->SetGraphicsRootSignature(rootSignature.Get());
-			dirXCom->GetCommandList()->SetPipelineState(pipelineState.Get());
-			dirXCom->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+			// 3Dオブジェクトの描画準備。3Dオブジェクトの描画に共通のグラフィックスコマンドを積む
+			object3dCommon->DrawCommonSetting();
+			// Object3dCommonへ移植済み
+			//dirXCom->GetCommandList()->SetGraphicsRootSignature(rootSignature.Get());
+			//dirXCom->GetCommandList()->SetPipelineState(pipelineState.Get());
+			//dirXCom->GetCommandList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+			// Todo: 全てのObject3d個々の描画
 
 			dirXCom->GetCommandList()->SetGraphicsRootConstantBufferView(3, directionalLightResource->GetGPUVirtualAddress());
 
